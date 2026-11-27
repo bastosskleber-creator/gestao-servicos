@@ -195,9 +195,38 @@ body{height:100vh;height:100dvh;display:grid;grid-template-rows:auto minmax(0,1f
 .hotel-amenity-option:has(input:checked){background:#eaf2dc;border-color:#839b4f}.hotel-amenity-option input{width:18px;height:18px;flex:0 0 auto;accent-color:var(--green)}
 .hotel-amenities{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 15px}.hotel-amenities span{border:1px solid #dbe4cd;border-radius:20px;background:#f2f6e9;padding:4px 9px;font-size:13px}
 
-.text-action{padding:3px 0;border:0;background:transparent;color:var(--green);font:inherit;text-decoration:underline}.text-action:hover{background:transparent}</style></head><body>
+.text-action{padding:3px 0;border:0;background:transparent;color:var(--green);font:inherit;text-decoration:underline}.text-action:hover{background:transparent}/* Layout compacto da interface. */
+@media screen {
+  .app-header { min-height: 0; padding: 8px 24px; gap: 14px; }
+  .app-logo { width: 156px; min-width: 156px; height: 56px; }
+  .app-header-label { display: block; padding: 5px 12px; }
+  .consultant-card { padding: 8px 10px; }
+  .consultant-card .consultant-label { margin-bottom: 4px; }
+  .consultant-person { align-items: center; gap: 7px; }
+  .consultant-avatar { width: 27px; min-width: 27px; height: 27px; font-size: 11px; }
+  .consultant-card .consultant-edit { margin-top: 3px; padding: 2px 0 !important; border: 0; text-decoration: underline; border-radius: 3px; }
+  .cards { gap: 10px; margin-bottom: 14px; }
+  .main .metric { padding: 10px 12px; }
+  .main .metric .value { margin: 5px 0 3px; text-align: center; overflow-wrap: anywhere; }
+  .dashboard .metric { text-align: center; }
+  .dashboard .dashboard-metric { padding-inline: 21px; }
+  .main .panel { padding: 14px; }
+  .main .panel-head { margin-bottom: 10px; }
+  .main .dashboard-section { margin: 18px 0 10px; }
+  .dashboard-intro { margin-bottom: 10px; }
+  .dashboard-year { font-size: 32px; min-width: 84px; padding: 6px 12px; }
+  .main .footer-note { font-weight: 400; }
+  .product-signature { font-size: 15px; font-weight: 600; gap: 12px; }
+  .product-signature img { width: 130px; height: 88px; }
+}
+@media screen and (max-width: 760px) {
+  .app-header { padding: 8px 14px; flex-wrap: wrap; gap: 4px; }
+  .app-logo { width: 116px; min-width: 116px; height: 48px; }
+  .app-header-label { font-size: 12px; margin-left: auto; padding: 2px 8px; }
+}
+</style></head><body>
 <header class="app-header"><div class="app-heading"><div id="appLogo" class="app-logo" aria-label="Logomarca Áster Conecta"><span class="logo-placeholder-mark" aria-hidden="true">▧</span><small>Logomarca</small></div><div><div class="app-title">Gestão de Serviços</div><p class="app-tagline">Consultoria e Treinamento – Gestão Operacional e Financeira</p></div></div><div class="app-header-label">Seu trabalho, em perspectiva.</div></header>
-<div class="layout"><aside class="sidebar"><section class="consultant-card" aria-label="Identificação do consultor"><span class="consultant-label">Consultor responsável</span><div class="consultant-person"><span id="consultantInitials" class="consultant-avatar" aria-hidden="true">KS</span><div><strong id="consultantName" class="consultant-name">Kleber Bastos Santos</strong><span id="consultantRole" class="consultant-role">Consultor e professor</span></div></div><button class="consultant-edit" data-action="identity">Editar identificação</button></section><nav class="nav" aria-label="Menu principal"><button data-page="dashboard"><span class="symbol">◫</span> Gestão à vista</button><button data-page="simulator"><span class="symbol">⌁</span> Simulador</button><button data-page="services"><span class="symbol">▤</span> Serviços</button><button data-page="finance"><span class="symbol">$</span> Financeiro</button><button data-page="calendar"><span class="symbol">▦</span> Agenda</button><button data-page="hotels"><span class="symbol">⌂</span> Hospedagens</button><button data-page="reports"><span class="symbol">↗</span> Relatórios</button><button data-page="backup"><span class="symbol">↧</span> Backup e dados</button><button data-page="guide"><span class="symbol">?</span> Guia de uso</button></nav><div class="side-bottom">Planeje. Acompanhe. Evolua.<br>Gestão de serviços e viagens.</div></aside>
+<div class="layout"><aside class="sidebar"><section class="consultant-card" aria-label="Identificação do consultor"><span class="consultant-label">Consultor responsável</span><div class="consultant-person"><span id="consultantInitials" class="consultant-avatar" aria-hidden="true">KS</span><div><strong id="consultantName" class="consultant-name">Kleber Bastos Santos</strong><span id="consultantRole" class="consultant-role">Consultor e professor</span></div></div><button class="consultant-edit" data-action="identity" aria-label="Editar identificação">Editar</button></section><nav class="nav" aria-label="Menu principal"><button data-page="dashboard"><span class="symbol">◫</span> Gestão à vista</button><button data-page="simulator"><span class="symbol">⌁</span> Simulador</button><button data-page="services"><span class="symbol">▤</span> Serviços</button><button data-page="finance"><span class="symbol">$</span> Financeiro</button><button data-page="calendar"><span class="symbol">▦</span> Agenda</button><button data-page="hotels"><span class="symbol">⌂</span> Hospedagens</button><button data-page="reports"><span class="symbol">↗</span> Relatórios</button><button data-page="backup"><span class="symbol">↧</span> Backup e dados</button><button data-page="guide"><span class="symbol">?</span> Guia de uso</button></nav><div class="side-bottom">Planeje. Acompanhe. Evolua.<br>Gestão de serviços e viagens.</div></aside>
 <main class="main"><div class="topbar"><div><div class="eyebrow">Seu negócio em movimento</div><h1 id="pageTitle">Gestão à vista</h1><div class="muted" id="pageSubtitle"></div></div><div class="actions"><span id="yearFilter" class="actions"><label for="year" class="eyebrow" id="yearLabel">Ano</label><select id="year"></select></span><button class="primary" id="newService">+ Novo serviço</button></div></div><div id="googleAgendaNotice" class="google-agenda-notice no-print" role="status" hidden></div><div id="modeBanner" hidden></div><section id="content"></section><div id="backupNotice" class="notice negative" role="status" hidden></div><div class="footer-note">Seus dados ficam neste navegador. <button type="button" class="text-action" id="footerBackup">Fazer backup</button></div><footer class="product-signature"><span>Uma solução</span><img id="educationLogo" alt="Áster Educação" width="68" height="46"></footer></main></div>
 <dialog id="modal" class="dialog"><header><h2 id="modalTitle"></h2><button class="close" id="closeModal" aria-label="Fechar">×</button></header><div id="formFeedback" class="form-feedback" role="alert" tabindex="-1" hidden></div><div id="modalBody" class="body"></div></dialog><div id="toast" class="toast" role="status" hidden></div><input type="file" id="restoreFile" accept="application/json,.json" hidden>
 <script>
